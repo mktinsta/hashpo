@@ -43,74 +43,74 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
+  --primary: #FFD700;
+  --primary-foreground: #0F0F1E;
+  --sidebar-primary: #FFD700;
+  --sidebar-primary-foreground: #0F0F1E;
+  --chart-1: #00FF88;
+  --chart-2: #FFD700;
+  --chart-3: #00D9FF;
+  --chart-4: #FF4444;
+  --chart-5: #9D4EDD;
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --background: #0F0F1E;
+  --foreground: #E0E0E0;
+  --card: #1A1A2E;
+  --card-foreground: #E0E0E0;
+  --popover: #1A1A2E;
+  --popover-foreground: #E0E0E0;
+  --secondary: #2A2A3E;
+  --secondary-foreground: #00FF88;
+  --muted: #3A3A4E;
+  --muted-foreground: #A0A0B0;
+  --accent: #FFD700;
+  --accent-foreground: #0F0F1E;
+  --destructive: #FF4444;
+  --destructive-foreground: #0F0F1E;
+  --border: #FFD700;
+  --input: #2A2A3E;
+  --ring: #00D9FF;
+  --sidebar: #1A1A2E;
+  --sidebar-foreground: #E0E0E0;
+  --sidebar-accent: #FFD700;
+  --sidebar-accent-foreground: #0F0F1E;
+  --sidebar-border: #FFD700;
+  --sidebar-ring: #00D9FF;
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --primary: #FFD700;
+  --primary-foreground: #0F0F1E;
+  --sidebar-primary: #FFD700;
+  --sidebar-primary-foreground: #0F0F1E;
+  --background: #0F0F1E;
+  --foreground: #E0E0E0;
+  --card: #1A1A2E;
+  --card-foreground: #E0E0E0;
+  --popover: #1A1A2E;
+  --popover-foreground: #E0E0E0;
+  --secondary: #2A2A3E;
+  --secondary-foreground: #00FF88;
+  --muted: #3A3A4E;
+  --muted-foreground: #A0A0B0;
+  --accent: #FFD700;
+  --accent-foreground: #0F0F1E;
+  --destructive: #FF4444;
+  --destructive-foreground: #0F0F1E;
+  --border: #FFD700;
+  --input: #2A2A3E;
+  --ring: #00D9FF;
+  --chart-1: #00FF88;
+  --chart-2: #FFD700;
+  --chart-3: #00D9FF;
+  --chart-4: #FF4444;
+  --chart-5: #9D4EDD;
+  --sidebar: #1A1A2E;
+  --sidebar-foreground: #E0E0E0;
+  --sidebar-accent: #FFD700;
+  --sidebar-accent-foreground: #0F0F1E;
+  --sidebar-border: #FFD700;
+  --sidebar-ring: #00D9FF;
 }
 
 @layer base {
@@ -134,24 +134,11 @@
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -162,16 +149,146 @@
 
   @media (min-width: 640px) {
     .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1280px;
     }
+  }
+
+  /* Futuristic Cryptographic Design - 3D Flip Cards */
+  .card-container {
+    perspective: 1200px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease-in-out;
+    transform-style: preserve-3d;
+  }
+
+  .card-container:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front,
+  .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+  }
+
+  /* Ticker Glow Effect */
+  .ticker-symbol {
+    font-family: 'Space Mono', monospace;
+    font-size: 52px;
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px rgba(255, 215, 0, 0.6);
+    letter-spacing: 2px;
+    animation: ticker-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes ticker-pulse {
+    0%, 100% {
+      opacity: 1;
+      text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px rgba(255, 215, 0, 0.6);
+    }
+    50% {
+      opacity: 0.8;
+      text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700, 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+  }
+
+  /* Status Badges */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-featured {
+    background-color: #FFD700;
+    color: #0F0F1E;
+  }
+
+  .badge-new-ipo {
+    background-color: #00D9FF;
+    color: #0F0F1E;
+  }
+
+  .badge-top-gainer {
+    background-color: #00FF88;
+    color: #0F0F1E;
+  }
+
+  .badge-low-volume {
+    background-color: #3A3A4E;
+    color: #A0A0B0;
+  }
+
+  /* Price Color */
+  .price-up {
+    color: #00FF88;
+  }
+
+  .price-down {
+    color: #FF4444;
+  }
+
+  /* Sparkline Animation */
+  .sparkline-chart {
+    animation: sparkline-draw 2s ease-in-out forwards;
+  }
+
+  @keyframes sparkline-draw {
+    from {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+    to {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Button Hover Effects */
+  .card-button {
+    transition: all 0.2s ease-in-out;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  .card-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  }
+
+  .card-button:active {
+    transform: scale(0.98);
   }
 }
