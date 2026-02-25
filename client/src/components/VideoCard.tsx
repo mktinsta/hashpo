@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { TrendingUp, TrendingDown, Star, Zap, AlertCircle, Play } from 'lucide-react';
+import { TrendingUp, TrendingDown, Star, Zap, AlertCircle } from 'lucide-react';
 
 interface VideoCardProps {
   // Video metadata
@@ -42,7 +42,12 @@ export default function VideoCard({
   status,
 }: VideoCardProps) {
   const isPriceUp = priceChange24h >= 0;
-  const priceChangeColor = isPriceUp ? '#00FF88' : '#FF4444';
+  const priceChangeColor = isPriceUp ? '#16C784' : '#E5533D';
+  
+  // Determine card border color based on performance
+  let cardBorderClass = 'card-flat';
+  if (isPriceUp && priceChange24h > 5) cardBorderClass = 'card-up';
+  if (!isPriceUp && priceChange24h < -5) cardBorderClass = 'card-down';
 
   // Generate SVG sparkline
   const sparklinePoints = useMemo(() => {
@@ -89,148 +94,132 @@ export default function VideoCard({
   };
 
   return (
-    <div className="card-container h-[360px] w-[280px] rounded-lg overflow-hidden">
+    <div className={`card-container h-[360px] w-[280px] rounded-2xl overflow-hidden ${cardBorderClass}`}>
       <div className="card-inner h-full w-full">
         
         {/* ===== FRONT: VIDEO EXPERIENCE ===== */}
-        <div
-          className="card-front relative"
-          style={{
-            backgroundImage: `linear-gradient(135deg, rgba(15, 15, 30, 0.6), rgba(15, 15, 30, 0.6)), url(${thumbnailUrl})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        >
-          {/* Status Badge - small corner */}
-          <div className="absolute top-2 left-2 z-10">
+        <div className="card-front relative bg-white flex flex-col">
+          {/* Status Badge - top corner */}
+          <div className="absolute top-3 left-3 z-10">
             {getStatusBadge()}
           </div>
 
-          {/* Play Icon - centered with subtle glow */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="relative">
-              <div className="absolute inset-0 bg-white rounded-full opacity-0 group-hover:opacity-20 transition-opacity blur-lg" style={{ width: '80px', height: '80px' }}></div>
-              <Play 
-                size={80} 
-                className="text-white drop-shadow-lg"
-                fill="white"
-                style={{
-                  filter: '0 0 20px rgba(255, 255, 255, 0.5)',
-                }}
-              />
-            </div>
-          </div>
+          {/* Video Thumbnail with Play Icon */}
+          <div
+            className="video-thumb"
+            style={{
+              backgroundImage: `linear-gradient(135deg, rgba(10, 30, 63, 0.3), rgba(10, 30, 63, 0.3)), url(${thumbnailUrl})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
+          />
 
           {/* Video Info - bottom section */}
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/50 to-transparent p-4 space-y-2">
+          <div className="flex-1 flex flex-col justify-between p-3">
             {/* Video Title */}
-            <div className="text-white font-bold text-base leading-tight line-clamp-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <div className="video-title line-clamp-2">
               {videoTitle}
             </div>
 
             {/* Creator, Duration, Views */}
-            <div className="text-xs text-gray-300 space-y-1" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <div className="flex items-center gap-2">
-                <span className="font-medium">{creatorName}</span>
-                <span className="text-gray-500">•</span>
+            <div className="space-y-1">
+              <div className="text-muted flex items-center gap-2">
+                <span className="font-bold">{creatorName}</span>
+                <span>•</span>
                 <span>{duration}</span>
               </div>
-              <div className="text-gray-400">
+              <div className="text-muted">
                 {formatViews(views)} views
               </div>
             </div>
           </div>
 
-          {/* Ticker small/hidden on front */}
-          <div className="absolute top-12 right-2 text-xs font-mono text-gray-500 opacity-50">
+          {/* Ticker small on front */}
+          <div className="absolute top-12 right-2 text-xs font-bold opacity-40" style={{ color: '#0A1E3F' }}>
             {ticker}
           </div>
         </div>
 
         {/* ===== BACK: MARKET / TRADING INFORMATION ===== */}
-        <div className="card-back border-2" style={{ borderColor: '#FFD700', backgroundColor: '#1A1A2E' }}>
-          <div className="p-4 h-full flex flex-col overflow-y-auto">
-            
-            {/* Large Ticker Symbol - PROMINENT on back */}
-            <div className="mb-4 pb-3 border-b border-yellow-600/50">
-              <div className="ticker-symbol text-center" style={{ fontSize: '48px', marginBottom: '4px' }}>
-                {ticker}
-              </div>
-              <div className="text-center text-sm font-inter text-gray-400">
-                Trading Asset
-              </div>
+        <div className="card-back relative bg-white flex flex-col p-4" style={{ borderColor: 'inherit' }}>
+          
+          {/* Large Ticker Symbol - PROMINENT on back */}
+          <div className="text-center mb-4 pb-3 border-b border-blue-line">
+            <div className="price-big" style={{ fontSize: '42px', color: '#1677FF' }}>
+              {ticker}
             </div>
+            <div className="text-muted text-xs">Trading Asset</div>
+          </div>
 
-            {/* Financial Grid */}
-            <div className="grid grid-cols-2 gap-2 mb-4 text-xs font-inter">
-              <div className="bg-gray-900/50 p-2 rounded">
-                <div className="text-gray-500 text-xs">Price</div>
-                <div className="text-white font-mono font-bold text-sm">${currentPrice.toFixed(2)}</div>
-              </div>
-              <div className="bg-gray-900/50 p-2 rounded">
-                <div className="text-gray-500 text-xs">24h Change</div>
-                <div className={`font-mono font-bold text-sm ${isPriceUp ? 'price-up' : 'price-down'}`}>
-                  {isPriceUp ? '+' : ''}{priceChange24h.toFixed(2)}%
-                </div>
-              </div>
-              <div className="bg-gray-900/50 p-2 rounded">
-                <div className="text-gray-500 text-xs">Fair Val.</div>
-                <div className="text-white font-mono font-bold text-sm">${fairValuation.toFixed(2)}</div>
-              </div>
-              <div className="bg-gray-900/50 p-2 rounded">
-                <div className="text-gray-500 text-xs">Revenue</div>
-                <div className="text-white font-mono font-bold text-sm">${(revenue / 1000).toFixed(0)}K</div>
-              </div>
-              <div className="bg-gray-900/50 p-2 rounded">
-                <div className="text-gray-500 text-xs">Shares</div>
-                <div className="text-white font-mono font-bold text-sm">{(totalShares / 1000000).toFixed(1)}M</div>
-              </div>
-              <div className="bg-gray-900/50 p-2 rounded">
-                <div className="text-gray-500 text-xs">Vol. 24h</div>
-                <div className="text-white font-mono font-bold text-sm">${(volume24h / 1000).toFixed(0)}K</div>
-              </div>
-              <div className="bg-gray-900/50 p-2 rounded col-span-2">
-                <div className="text-gray-500 text-xs">7d Change</div>
-                <div className={`font-mono font-bold text-sm ${sevenDayChange >= 0 ? 'price-up' : 'price-down'}`}>
-                  {sevenDayChange >= 0 ? '+' : ''}{sevenDayChange.toFixed(2)}%
-                </div>
+          {/* Financial Grid */}
+          <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
+            <div className="bg-pearl p-2 rounded-md">
+              <div className="text-muted text-xs">Price</div>
+              <div className="price-small">${currentPrice.toFixed(2)}</div>
+            </div>
+            <div className="bg-pearl p-2 rounded-md">
+              <div className="text-muted text-xs">24h Change</div>
+              <div className={isPriceUp ? 'price-up' : 'price-down'}>
+                {isPriceUp ? '+' : ''}{priceChange24h.toFixed(2)}%
               </div>
             </div>
+            <div className="bg-pearl p-2 rounded-md">
+              <div className="text-muted text-xs">Fair Val.</div>
+              <div className="price-small">${fairValuation.toFixed(2)}</div>
+            </div>
+            <div className="bg-pearl p-2 rounded-md">
+              <div className="text-muted text-xs">Revenue</div>
+              <div className="price-small">${(revenue / 1000).toFixed(0)}K</div>
+            </div>
+            <div className="bg-pearl p-2 rounded-md">
+              <div className="text-muted text-xs">Shares</div>
+              <div className="price-small">{(totalShares / 1000000).toFixed(1)}M</div>
+            </div>
+            <div className="bg-pearl p-2 rounded-md">
+              <div className="text-muted text-xs">Vol. 24h</div>
+              <div className="price-small">${(volume24h / 1000).toFixed(0)}K</div>
+            </div>
+            <div className="bg-pearl p-2 rounded-md col-span-2">
+              <div className="text-muted text-xs">7d Change</div>
+              <div className={sevenDayChange >= 0 ? 'price-up' : 'price-down'}>
+                {sevenDayChange >= 0 ? '+' : ''}{sevenDayChange.toFixed(2)}%
+              </div>
+            </div>
+          </div>
 
-            {/* Sparkline Chart */}
-            <div className="mb-4">
-              <div className="text-xs text-gray-400 mb-2 font-inter">7 Days Price History</div>
-              <svg viewBox="0 0 100 40" className="w-full h-12 sparkline-chart">
-                <polyline
-                  points={sparklinePoints}
-                  fill="none"
-                  stroke={priceChangeColor}
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                  strokeDasharray="1000"
-                  strokeDashoffset="1000"
-                />
-                <polyline
-                  points={sparklinePoints}
-                  fill={`${priceChangeColor}33`}
-                  stroke="none"
-                  opacity="0.3"
-                />
-              </svg>
-            </div>
+          {/* Sparkline Chart */}
+          <div className="mb-4">
+            <div className="text-muted text-xs mb-2">7 Days Price History</div>
+            <svg viewBox="0 0 100 40" className="w-full h-10 sparkline-chart">
+              <polyline
+                points={sparklinePoints}
+                fill="none"
+                stroke={priceChangeColor}
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+                strokeDasharray="1000"
+                strokeDashoffset="1000"
+              />
+              <polyline
+                points={sparklinePoints}
+                fill={`${priceChangeColor}33`}
+                stroke="none"
+                opacity="0.2"
+              />
+            </svg>
+          </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-2 mt-auto">
-              <button className="card-button w-full py-2 px-3 bg-yellow-600 hover:bg-yellow-500 text-black font-bold text-xs rounded transition-all">
-                View Video
-              </button>
-              <button className="card-button w-full py-2 px-3 bg-cyan-600 hover:bg-cyan-500 text-black font-bold text-xs rounded transition-all">
-                Buy Share
-              </button>
-              <button className="card-button w-full py-2 px-3 bg-green-600 hover:bg-green-500 text-black font-bold text-xs rounded transition-all">
-                Boost $1
-              </button>
-            </div>
+          {/* Action Buttons */}
+          <div className="flex flex-col gap-2 mt-auto">
+            <button className="btn btn-blue w-full">
+              View Video
+            </button>
+            <button className="btn btn-green w-full">
+              Buy Share
+            </button>
+            <button className="btn btn-boost w-full justify-center">
+              Boost
+            </button>
           </div>
         </div>
       </div>

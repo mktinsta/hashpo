@@ -3,22 +3,21 @@ import VideoCard from '@/components/VideoCard';
 /**
  * Content Exchange Board - Video + Market Hybrid
  * 
- * Design Philosophy: Futuristic Cryptographic
- * FRONT: Streaming video experience (play icon, title, creator, views)
- * BACK: Financial trading market (ticker, price, grid, sparkline)
+ * Design: Vibrante, Moderno, Profissional
+ * Cores: Azul (#1677FF), Verde (#16C784), Vermelho (#E5533D), Dourado (#F5C542)
+ * FRONT: Streaming video experience
+ * BACK: Financial trading market
  */
 
 export default function Home() {
   // Mock data for video cards - VIDEO + MARKET hybrid
   const videoCards = [
     {
-      // Video metadata
       videoTitle: 'Bitcoin Surge: Market Analysis & Trading Tips',
       creatorName: 'Alex Digital',
       duration: '12:45',
       views: 125400,
       
-      // Market data
       ticker: '$ADL10',
       currentPrice: 125.50,
       priceChange24h: 12.45,
@@ -29,7 +28,6 @@ export default function Home() {
       sevenDayChange: 18.5,
       sparklineData: [100, 105, 102, 110, 115, 120, 125],
       
-      // Visual
       thumbnailUrl: 'https://private-us-east-1.manuscdn.com/sessionFile/t3iZPmomHgfEvN9ToFMhpk/sandbox/2A2gZwRBGSzrZ3jhSKEO4x-img-2_1772051851000_na1fn_Y2FyZC1iZy0x.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvdDNpWlBtb21IZ2ZFdk45VG9GTWhway9zYW5kYm94LzJBMmdad1JCR1N6clozamhTS0VPNHgtaW1nLTJfMTc3MjA1MTg1MTAwMF9uYTFmbl9ZMkZ5WkMxaVp5MHgucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=aEYMppsvbS1VnTQet9NOl157NGmhHoNPLbkaVJwTevuwBMgN~skNII5b2eQ7KbqQaRTwmD8RgF9NGCDy-IyxAcJzPLefeFM3QcdbHvHnhYREOccWupt4bgdBTK~q4VG0ZWZVCP0SQt~h7JPFiHnGxwfZvzoacKGnhwloThS5zyTTJHqdRaiuGxNLHQBMkShJsJSL6UtAlx768fAU~AaCLFeT7tjPqVFyD3AF340pc9QwW308ea35PfFDAIV2WaZODkfHOIBLWivJidX5BbFkBUiLwMojXS-cHfCO6dQrzVphTDO5~A8Wh07Hqw-LrUfiqV2exDJ6XPTHCk-48Q4opw__',
       status: 'featured' as const,
     },
@@ -169,14 +167,14 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0F0F1E' }}>
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="border-b" style={{ borderColor: '#FFD700', backgroundColor: '#1A1A2E' }}>
-        <div className="container py-6">
-          <h1 className="text-4xl font-bold" style={{ color: '#FFD700', fontFamily: "'Space Mono', monospace" }}>
+      <header className="border-b" style={{ borderColor: '#D6E4FF', backgroundColor: '#F6F8FB' }}>
+        <div className="container py-8">
+          <h1 className="text-4xl font-black" style={{ color: '#0A1E3F' }}>
             Content Exchange Board
           </h1>
-          <p className="text-gray-400 mt-2 font-inter">
+          <p className="text-muted mt-2">
             Discover video content with tradable market assets. Hover to flip between streaming and trading views.
           </p>
         </div>
@@ -195,9 +193,9 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t mt-16" style={{ borderColor: '#FFD700', backgroundColor: '#1A1A2E' }}>
-        <div className="container py-8 text-center text-gray-400 text-sm font-inter">
-          <p>Content Exchange Board © 2026 | Video + Market Hybrid Platform</p>
+      <footer className="border-t mt-16" style={{ borderColor: '#D6E4FF', backgroundColor: '#F6F8FB' }}>
+        <div className="container py-8 text-center text-muted text-sm">
+          <p className="font-bold">Content Exchange Board © 2026 | Video + Market Hybrid Platform</p>
           <p className="mt-2">
             Front: Streaming experience • Back: Trading data • Flip to explore both sides
           </p>
