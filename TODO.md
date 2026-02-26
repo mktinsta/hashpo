@@ -1,4 +1,4 @@
-# HASHPO Development TODO - 48h Sprint
+# HASHPO Development TODO - Compliance Edition
 
 ## 🔐 SECURITY - REGENERATE KEYS AFTER DEVELOPMENT!
 - [x] Regenerate Supabase Keys
@@ -21,102 +21,105 @@
 - [x] Buy/sell profile shares
 - [x] Profile boost system
 
----
-
-## PHASE 3: Jackpots, Voting & Rankings (12h) 🎰
-
-### Jackpot System (3 types)
-- [ ] Automatic Jackpot (5% of all boosts)
-- [ ] Annual Jackpot (50% of automatic jackpots)
-- [ ] Awards Jackpot (voting-based)
-- [ ] Jackpot page with countdown
-- [ ] Participant counter (live)
-- [ ] Winner announcement (blockchain recorded)
-- [ ] Admin trigger button for manual draw
-
-### Dual-Boost System
-- [ ] Boost Bar with 2 colors (Green + Blue)
-- [ ] Green Boost - Normal (videos, profiles, shares)
-- [ ] Blue Boost - Voting (awards & categories)
-- [ ] Buttons match colors (green/blue)
-- [ ] Boost conversion/exchange system
-
-### Voting & Awards
-- [ ] Multi-category voting system
-- [ ] Admin panel to add/edit categories
-- [ ] Admin set voting dates & draw dates
-- [ ] Users vote with boost tokens
-- [ ] Vote history tracking
-- [ ] Award announcement page
-
-### Rankings
-- [ ] Video rankings (by value, views, sales)
-- [ ] Creator rankings (by earnings, followers)
-- [ ] Angel rankings (by investment)
-- [ ] Producer rankings (by output)
-- [ ] Show investment total + gains generated
-- [ ] Leaderboard pages for each category
-
-### Blockchain Integration
-- [ ] Record all jackpot draws on blockchain
-- [ ] Record all votes on blockchain
-- [ ] Record winner payouts on blockchain
-- [ ] Smart contract for fund custody
-- [ ] Automatic fund locking for jackpots
+## PHASE 3: Voting & Rankings ✅
+- [x] Dual-boost system (Green + Blue)
+- [x] Multi-category voting system
+- [x] 4 ranking types (videos, creators, angels, producers)
+- [x] Content moderation page
+- [x] Blockchain transaction explorer
+- [ ] REMOVE: Jackpot system (compliance)
+- [ ] REMOVE: Random prize draws (compliance)
+- [ ] KEEP: Boost for voting only (no prizes)
 
 ---
 
-## PHASE 4: Content Moderation & Blockchain (12h) 📹
+## PHASE 4: DEX Integration & Smart Contracts (12h) 🔄
 
-### Content Moderation APIs
-- [ ] Google Vision API integration
-- [ ] AWS Rekognition integration
-- [ ] Audio moderation (speech-to-text + analysis)
-- [ ] Piracy detection API
-- [ ] Report button on videos
-- [ ] Moderation queue in admin panel
+### Uniswap/QuickSwap Integration
+- [ ] Install @uniswap/widgets v4 + wagmi
+- [ ] Create DEX modal component
+- [ ] Embed Uniswap widget (dark theme)
+- [ ] Add "Trade Shares" button to video pages
+- [ ] Modal overlay (fixed position, z-index 9999)
+- [ ] Close button functionality
+- [ ] Customize widget colors to match HASHPO theme
 
-### Human Review System
-- [ ] Moderation workflow (AI → Human)
-- [ ] Reviewer dashboard
-- [ ] Appeal system for creators
-- [ ] Moderation history & logs
+### Smart Contract (ERC-20 VideoShareToken)
+- [ ] Write Solidity contract (OpenZeppelin)
+- [ ] 70% allocation to creator
+- [ ] 30% allocation to platform wallet
+- [ ] Deploy to Polygon (chainId 137)
+- [ ] Verify contract on PolygonScan
+- [ ] Create deployment guide
 
-### Digital Watermarking
-- [ ] Metadata tagging system
-- [ ] Content origin tracking
-- [ ] Google Veo 3 integration (if available)
+### Wallet Integration
+- [ ] Install RainbowKit + wagmi
+- [ ] Setup Polygon network configuration
+- [ ] Create wallet connection component
+- [ ] Display USDC balance
+- [ ] Implement token approval flow
+- [ ] Test on Polygon Mumbai testnet
 
-### Blockchain Payments
-- [ ] USDC payments on Polygon
-- [ ] RainbowKit wallet integration
-- [ ] Smart contracts for transactions
-- [ ] Automatic fund custody & locking
-- [ ] Liquidation system (5min deposit warning)
-- [ ] Transaction history on blockchain
+### Share Trading Interface
+- [ ] Create trading page with DEX modal
+- [ ] Show token price from DEX
+- [ ] Display order book (from DEX)
+- [ ] Show trade history
+- [ ] Add slippage settings
+- [ ] Implement error handling
 
-### Admin Controls
-- [ ] Jackpot percentage distribution (System/Creator/Other)
-- [ ] Boost amount customization
-- [ ] Category management
-- [ ] Draw date scheduling
-- [ ] Winner payout management
+### Admin Panel Updates
+- [ ] Add contract address management
+- [ ] Add platform wallet address settings
+- [ ] Add Polygon RPC URL configuration
+- [ ] Add token deployment history
 
 ---
 
-## PHASE 5: Testing & Deployment (Final) ✅
+## PHASE 5: Compliance & Final Deployment (Final) 📋
 
-### Testing
-- [ ] Unit tests (vitest)
-- [ ] Integration tests
-- [ ] Blockchain testing (Mumbai testnet)
-- [ ] Moderation API testing
+### Compliance Changes
+- [ ] Remove all jackpot references
+- [ ] Remove lottery/random draw functionality
+- [ ] Update Terms of Use (DEX-based trading)
+- [ ] Add disclaimer: "Trading via Uniswap/QuickSwap"
+- [ ] Document 30% platform allocation
+- [ ] Create privacy policy (anonymity guaranteed)
 
 ### Deployment
-- [ ] Vercel deployment
-- [ ] Environment variables setup
-- [ ] Cron jobs activation
-- [ ] Blockchain network configuration
+- [ ] Deploy smart contract to Polygon mainnet
+- [ ] Setup Vercel environment variables
+- [ ] Configure Polygon RPC endpoint
+- [ ] Setup contract addresses in admin panel
+- [ ] Deploy frontend to Vercel
+- [ ] Test full trading flow
+- [ ] Setup monitoring/alerts
+
+### Testing
+- [ ] Unit tests for DEX integration
+- [ ] Smart contract tests (Hardhat/Foundry)
+- [ ] Integration tests (wallet + DEX + contract)
+- [ ] E2E tests (full trading flow)
+- [ ] Security audit (contract)
+
+---
+
+## Features Removed (Compliance)
+- ❌ Jackpot system (3-tier)
+- ❌ Random prize draws
+- ❌ Platform fees on trades
+- ❌ Boost as lottery tickets
+- ❌ Automatic dividend distribution
+
+## Features Kept (Compliant)
+- ✅ Boost for voting only (no prizes)
+- ✅ DEX-based trading (Uniswap/QuickSwap)
+- ✅ 30% platform allocation (via ERC-20 mint)
+- ✅ Blockchain transparency
+- ✅ User anonymity
+- ✅ USDC Polygon payments
+- ✅ Rankings & leaderboards
+- ✅ Content moderation
 
 ---
 
@@ -126,8 +129,8 @@
 |-------|--------|-----|
 | Phase 1 | ✅ Complete | Done |
 | Phase 2 | ✅ Complete | Done |
-| Phase 3 | ⏳ In Progress | 12h |
-| Phase 4 | ⏳ Pending | 12h |
+| Phase 3 | ✅ Complete | Done |
+| Phase 4 | ⏳ In Progress | 12h |
 | Phase 5 | ⏳ Pending | Final |
 
 **Total: 48h Sprint** ⏱️

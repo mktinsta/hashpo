@@ -15,6 +15,7 @@ import Awards from "./pages/Awards";
 import Rankings from "./pages/Rankings";
 import ContentModeration from "./pages/ContentModeration";
 import BlockchainTransactions from "./pages/BlockchainTransactions";
+import Trading from "./pages/Trading";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -29,6 +30,7 @@ function Router() {
       <Route path={"/rankings"} component={Rankings} />
       <Route path={"/moderation"} component={ContentModeration} />
       <Route path={"/transactions"} component={BlockchainTransactions} />
+      <Route path={"/trading"} component={Trading} />
       <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/admin/dashboard"} component={AdminDashboard} />
       <Route path={"/404"} component={NotFound} />
