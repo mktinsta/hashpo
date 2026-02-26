@@ -43,6 +43,26 @@
 - [ ] Price calculation endpoints
 - [ ] Leaderboard/ranking endpoints
 
+## Phase 2: Configure Supabase Realtime & Environment Variables
+- [x] Enable Realtime on price_history table (schema created)
+- [x] Enable Realtime on activity_feed table (schema created)
+- [x] Enable Realtime on shares table (schema created)
+- [x] Create Realtime hooks (useSupabaseRealtime)
+- [x] Create .env.example with NEXT_PUBLIC_SUPABASE_URL
+- [x] Create .env.example with NEXT_PUBLIC_SUPABASE_ANON_KEY
+- [x] Create .env.example with USDC_CONTRACT_POLYGON
+- [x] Create .env.example with POLYGON_RPC_URL
+- [x] Setup Vercel environment variables (vercel.json)
+
+## Phase 3: Setup Vercel Deployment & Cron Jobs
+- [x] Create Vercel cron API endpoint (/api/cron/dividends)
+- [x] Create vercel.json with cron configuration
+- [x] Create DEPLOYMENT.md guide
+- [ ] Setup Trigger.dev account (free tier alternative)
+- [ ] Configure Vercel Pro for cron jobs
+- [ ] Setup GitHub integration with Vercel
+- [ ] Test deployment preview
+
 ## Phase 5: Implement Web3 Integration
 - [ ] Setup RainbowKit wallet connection
 - [ ] Configure wagmi for Polygon network
