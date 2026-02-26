@@ -1,131 +1,170 @@
-# HASHPO Development TODO - 48 Hour Deadline
+# HASHPO Development TODO - 48h Sprint
 
 ## 🔐 SECURITY - REGENERATE KEYS AFTER DEVELOPMENT!
-- [ ] Regenerate Supabase Publishable Key (sb_publishable__rPNqX2LyNob2FzQjiYaqg_0QHRf3yF)
-- [ ] Regenerate OpenAI API Key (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)
+- [x] Regenerate Supabase Keys
+- [x] Regenerate OpenAI API Key
+- [x] Regenerate Bunny.net API Key
 
-## Phase 1: Setup Infrastructure & Environment
-- [x] Upgrade project to web-db-user (backend + database)
-- [x] Install Web3 dependencies (RainbowKit, wagmi, ethers, @thirdweb-dev/sdk)
-- [x] Install video/streaming dependencies (lightweight-charts, axios)
-- [x] Install i18n dependencies (i18next, react-i18next)
-- [x] Create admin panel with API key management (OpenAI, Deepseek, Claude, Bunny.net)
-- [x] Setup environment variables for Supabase connection
+---
 
-## Phase 2: Design & Plan Database Schema
-- [x] Design 25 database tables schema
-- [x] Define user roles (admin, creator, trader)
-- [x] Plan video/NFT/share data structure
-- [x] Plan orderbook/trading data structure
-- [x] Document table relationships
+## PHASE 1: Video Player & Admin Panel (6h) 🎬
 
-## Phase 3: Create Supabase Database Tables
-- [x] Create users table
-- [x] Create videos table
-- [x] Create nft_shares table
-- [x] Create orders table (buy/sell)
-- [x] Create transactions table
-- [x] Create admin_settings table
-- [x] Create user_portfolio table
-- [x] Create price_history table
-- [x] Create rankings/leaderboard tables
-- [ ] Setup RLS (Row Level Security) policies
-- [ ] Setup indexes for performance
+### Video Player (YouTube-like)
+- [ ] Full-width video player (no whitespace)
+- [ ] Keywords header (scrolling tags)
+- [ ] Video metadata (title, creator, stats)
+- [ ] Like/Share/Report buttons
+- [ ] Comments section (Realtime)
+- [ ] Related videos sidebar
 
-## Phase 4: Build Backend APIs (Node.js)
-- [x] User authentication endpoints (via Manus OAuth)
-- [x] Video list/get/create/update endpoints
-- [x] Trading endpoints (buy/sell orders)
-- [x] Portfolio endpoints
-- [x] Admin management endpoints
-- [x] API key management endpoints
-- [ ] NFT minting endpoint
-- [ ] Price calculation endpoints
-- [ ] Leaderboard/ranking endpoints
+### Admin Panel Core
+- [ ] Dashboard overview
+- [ ] Color theme customization (live preview)
+- [ ] Video moderation (block/approve)
+- [ ] Account management (block users)
+- [ ] Piracy report handling
+- [ ] Settings management
 
-## Phase 2: Configure Supabase Realtime & Environment Variables
-- [x] Enable Realtime on price_history table (schema created)
-- [x] Enable Realtime on activity_feed table (schema created)
-- [x] Enable Realtime on shares table (schema created)
-- [x] Create Realtime hooks (useSupabaseRealtime)
-- [x] Create .env.example with NEXT_PUBLIC_SUPABASE_URL
-- [x] Create .env.example with NEXT_PUBLIC_SUPABASE_ANON_KEY
-- [x] Create .env.example with USDC_CONTRACT_POLYGON
-- [x] Create .env.example with POLYGON_RPC_URL
-- [x] Setup Vercel environment variables (vercel.json)
+### Metamask Integration
+- [ ] Metamask button (orange, prominent)
+- [ ] Wallet connection
+- [ ] Balance display
+- [ ] Network switching (Polygon)
 
-## Phase 3: Setup Vercel Deployment & Cron Jobs
-- [x] Create Vercel cron API endpoint (/api/cron/dividends)
-- [x] Create vercel.json with cron configuration
-- [x] Create DEPLOYMENT.md guide
-- [ ] Setup Trigger.dev account (free tier alternative)
-- [ ] Configure Vercel Pro for cron jobs
-- [ ] Setup GitHub integration with Vercel
-- [ ] Test deployment preview
+---
 
-## Phase 5: Implement Web3 Integration
-- [ ] Setup RainbowKit wallet connection
-- [ ] Configure wagmi for Polygon network
-- [ ] Setup USDC contract interaction
-- [ ] Create ERC-1155 NFT contract (or use thirdweb)
-- [ ] Implement wallet balance checking
-- [ ] Implement USDC approval flow
-- [ ] Test on Polygon testnet (Mumbai)
+## PHASE 2: Boost System & User Profiles (12h) 💰
 
-## Phase 6: Build Frontend Pages
-- [ ] Home page with video grid
-- [ ] Video detail/player page
-- [ ] Trading dashboard
-- [ ] User profile page
-- [ ] Portfolio page
-- [ ] Ranking/leaderboard page
-- [ ] Admin panel (overview)
-- [ ] Responsive design (mobile, tablet, desktop)
+### Boost System
+- [ ] Boost buttons ($0.50, $1, $5, $10, $50)
+- [ ] Boost counter/progress
+- [ ] Boost history
+- [ ] Boost rewards tracking
+- [ ] Blockchain recording
 
-## Phase 7: Integrate Video System (Bunny.net)
-- [ ] Setup Bunny.net CDN
-- [ ] Implement video upload to Bunny.net
-- [ ] Implement video streaming
-- [ ] Setup paywall (for non-owners)
-- [ ] Implement video thumbnail generation
+### User Profiles
+- [ ] Profile page (creator info)
+- [ ] Profile valorization (buy/sell)
+- [ ] Profile stats (earnings, followers)
+- [ ] Profile boost button
+- [ ] Profile ranking position
 
-## Phase 8: Implement Trading Features
-- [ ] Buy shares functionality
-- [ ] Sell shares functionality
-- [ ] Price calculation algorithm
-- [ ] Orderbook display
-- [ ] Transaction history
-- [ ] Sparkline chart (lightweight-charts)
-- [ ] Real-time price updates (WebSocket or polling)
+### Share Baskets
+- [ ] Basket creation (10/20/30/50 shares)
+- [ ] Basket pricing ($10-$100k)
+- [ ] One-click purchase
+- [ ] Basket management
+- [ ] Basket history
 
-## Phase 9: Create Admin Panel
-- [ ] Admin authentication
-- [ ] Video management (edit/delete/feature)
-- [ ] User management
-- [ ] Price/percentage editing
-- [ ] Financial parameter management
-- [ ] Platform statistics dashboard
-- [ ] Moderation tools
+---
 
-## Phase 10: Add i18n Support (18 languages)
-- [ ] Setup i18n framework
-- [ ] Translate core UI strings
-- [ ] Setup language switcher
-- [ ] Test major languages (EN, PT, ES, FR, DE, ZH, JA, etc.)
+## PHASE 3: Jackpots & Rankings (12h) 🎰
 
-## Phase 11: Testing & Deployment
-- [ ] Test video upload flow
-- [ ] Test trading flow
-- [ ] Test wallet connection
-- [ ] Test admin panel
-- [ ] Test responsiveness
-- [ ] Deploy to Vercel/Netlify
-- [ ] Configure hashpo.com domain
-- [ ] Final security audit
+### Jackpots System
+- [ ] Jackpot page (dedicated)
+- [ ] Jackpot counter
+- [ ] Boost accumulation to $10 threshold
+- [ ] Random number generation
+- [ ] Blockchain recording
+- [ ] Winner announcement
 
-## MVP Scope (Due to 48-hour deadline)
-- ✅ Core video streaming
-- ✅ Basic NFT shares (no derivatives)
-- ✅ Simple orderbook (no advanced matching)
-- ✅ Admin panel (basic)
-- ⏭️ Deferred: Advanced derivatives, all AI integrations, complex moderation
+### Admin Jackpot Control
+- [ ] Jackpot trigger button
+- [ ] Prize distribution (1-30 places)
+- [ ] Percentage allocation (50% system, 30% x, 20% y)
+- [ ] Manual payout
+
+### Rankings
+- [ ] Video rankings (by value, views, sales)
+- [ ] Creator rankings (by earnings, followers)
+- [ ] Angel rankings (by investment)
+- [ ] Producer rankings (by output)
+- [ ] Leaderboard pages
+
+### Broadcast Messages
+- [ ] Admin broadcast system
+- [ ] Message scheduling
+- [ ] User notifications
+- [ ] Message history
+
+---
+
+## PHASE 4: Futures Trading & Live Charts (18h) 📈
+
+### Futures Trading
+- [ ] Futures contract page
+- [ ] 10-50x leverage selector
+- [ ] Buy/Sell orders
+- [ ] Position management
+- [ ] Liquidation system
+- [ ] 5-minute deposit warning
+- [ ] Automatic liquidation
+
+### Live Charts
+- [ ] Candlestick charts (1min, 5min, 15min)
+- [ ] Buy/Sell volume
+- [ ] Price indicators
+- [ ] Order book
+- [ ] Trade history
+- [ ] Realtime updates
+
+### Contract Management
+- [ ] Custody system
+- [ ] Fund locking
+- [ ] Liquidation triggers
+- [ ] Settlement system
+- [ ] Blockchain recording
+
+---
+
+## PHASE 5: Testing & Deployment (Final) ✅
+
+### Testing
+- [ ] Unit tests (vitest)
+- [ ] Integration tests
+- [ ] UI/UX testing
+- [ ] Blockchain testing (Mumbai testnet)
+- [ ] Performance testing
+
+### Deployment
+- [ ] Vercel deployment
+- [ ] Environment variables setup
+- [ ] Database migration
+- [ ] Realtime configuration
+- [ ] Cron jobs activation
+
+---
+
+## Additional Features (If Time)
+
+### Piracy Detection
+- [ ] API integration (police AI)
+- [ ] Report button on videos
+- [ ] Automated scanning
+- [ ] Report history
+
+### Keywords System
+- [ ] Header scrolling keywords
+- [ ] Trending keywords
+- [ ] Keyword filtering
+- [ ] Keyword analytics
+
+### Advanced Admin
+- [ ] User analytics dashboard
+- [ ] Revenue tracking
+- [ ] System health monitoring
+- [ ] Backup management
+
+---
+
+## Status Summary
+
+| Phase | Status | ETA |
+|-------|--------|-----|
+| Phase 1 | ⏳ In Progress | 6h |
+| Phase 2 | ⏳ Pending | 12h |
+| Phase 3 | ⏳ Pending | 12h |
+| Phase 4 | ⏳ Pending | 18h |
+| Phase 5 | ⏳ Pending | Final |
+
+**Total: 48h Sprint** ⏱️
