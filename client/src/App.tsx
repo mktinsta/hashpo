@@ -16,6 +16,10 @@ import Rankings from "./pages/Rankings";
 import ContentModeration from "./pages/ContentModeration";
 import BlockchainTransactions from "./pages/BlockchainTransactions";
 import Trading from "./pages/Trading";
+import CreatorOnboarding from "./pages/CreatorOnboarding";
+import CreatorProfile from "./pages/CreatorProfile";
+import AnalyticsDashboard from "./pages/AnalyticsDashboard";
+import CommentsSection from "./components/CommentsSection";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -31,6 +35,9 @@ function Router() {
       <Route path={"/moderation"} component={ContentModeration} />
       <Route path={"/transactions"} component={BlockchainTransactions} />
       <Route path={"/trading"} component={Trading} />
+      <Route path={"/onboarding"} component={CreatorOnboarding} />
+      <Route path={"/creator/:creatorId"} component={CreatorProfile} />
+      <Route path={"/analytics"} component={AnalyticsDashboard} />
       <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/admin/dashboard"} component={AdminDashboard} />
       <Route path={"/404"} component={NotFound} />
