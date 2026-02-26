@@ -1,4 +1,5 @@
 import VideoCard from '@/components/VideoCard';
+import { useAuth } from '@/_core/hooks/useAuth';
 
 /**
  * Content Exchange Board - Video + Market Hybrid
@@ -10,6 +11,10 @@ import VideoCard from '@/components/VideoCard';
  */
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   // Mock data for video cards - VIDEO + MARKET hybrid
   const videoCards = [
     {
