@@ -20,6 +20,7 @@ import CreatorOnboarding from "./pages/CreatorOnboarding";
 import CreatorProfile from "./pages/CreatorProfile";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import CommentsSection from "./components/CommentsSection";
+import AIAssistant from "./components/AIAssistant";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -62,6 +63,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <AIAssistant />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
