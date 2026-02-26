@@ -10,6 +10,11 @@ import VideoPlayer from "./pages/VideoPlayer";
 import AdminDashboard from "./pages/AdminDashboard";
 import UserProfile from "./pages/UserProfile";
 import ShareBaskets from "./pages/ShareBaskets";
+import Jackpots from "./pages/Jackpots";
+import Awards from "./pages/Awards";
+import Rankings from "./pages/Rankings";
+import ContentModeration from "./pages/ContentModeration";
+import BlockchainTransactions from "./pages/BlockchainTransactions";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -19,6 +24,11 @@ function Router() {
       <Route path={"/video/:videoId"} component={VideoPlayer} />
       <Route path={"/profile/:userId"} component={UserProfile} />
       <Route path={"/baskets"} component={ShareBaskets} />
+      <Route path={"/jackpots"} component={Jackpots} />
+      <Route path={"/awards"} component={Awards} />
+      <Route path={"/rankings"} component={Rankings} />
+      <Route path={"/moderation"} component={ContentModeration} />
+      <Route path={"/transactions"} component={BlockchainTransactions} />
       <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/admin/dashboard"} component={AdminDashboard} />
       <Route path={"/404"} component={NotFound} />
