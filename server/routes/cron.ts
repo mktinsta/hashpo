@@ -2,6 +2,7 @@ import { Router } from "express";
 import { getDb } from "../db";
 import { transactions, holdings, nftShares } from "../../drizzle/schema";
 import { eq, gt } from "drizzle-orm";
+import { runAllCronJobs } from "../cron/rankingDecay";
 
 const router = Router();
 
