@@ -1,4 +1,4 @@
-# HASHPO Development TODO - Compliance Edition
+# HASHPO Development TODO - Simplified Monetization Edition
 
 ## 🔐 SECURITY - REGENERATE KEYS AFTER DEVELOPMENT!
 - [x] Regenerate Supabase Keys
@@ -27,99 +27,112 @@
 - [x] 4 ranking types (videos, creators, angels, producers)
 - [x] Content moderation page
 - [x] Blockchain transaction explorer
-- [ ] REMOVE: Jackpot system (compliance)
-- [ ] REMOVE: Random prize draws (compliance)
-- [ ] KEEP: Boost for voting only (no prizes)
+
+## PHASE 4: DEX Integration & Smart Contracts ✅
+- [x] Uniswap/QuickSwap widget modal
+- [x] VideoShareToken ERC-20 contract
+- [x] Trading page with live pairs
+- [x] Smart contract deployment guide
+- [x] Removed jackpot/lottery system
 
 ---
 
-## PHASE 4: DEX Integration & Smart Contracts (12h) 🔄
+## PHASE 5: Wallet Management & Paywall Integration (12h) 🔄
 
-### Uniswap/QuickSwap Integration
-- [ ] Install @uniswap/widgets v4 + wagmi
-- [ ] Create DEX modal component
-- [ ] Embed Uniswap widget (dark theme)
-- [ ] Add "Trade Shares" button to video pages
-- [ ] Modal overlay (fixed position, z-index 9999)
-- [ ] Close button functionality
-- [ ] Customize widget colors to match HASHPO theme
+### Wallet Management
+- [ ] User profile wallet address field
+- [ ] Wallet validation (Polygon address format)
+- [ ] Multi-sig wallet support
+- [ ] Wallet balance display (USDC)
+- [ ] Wallet transaction history
+- [ ] Admin panel: view all user wallets
 
-### Smart Contract (ERC-20 VideoShareToken)
-- [ ] Write Solidity contract (OpenZeppelin)
-- [ ] 70% allocation to creator
-- [ ] 30% allocation to platform wallet
-- [ ] Deploy to Polygon (chainId 137)
-- [ ] Verify contract on PolygonScan
-- [ ] Create deployment guide
+### Paywall Integration (Bunny.net)
+- [ ] Bunny embed paywall ($5.99/year, 65/35 split)
+- [ ] Bunny native paywall ($29.90/year, 70/30 split)
+- [ ] Paywall toggle in video settings
+- [ ] Paywall analytics (views, conversions)
+- [ ] Refund management
 
-### Wallet Integration
-- [ ] Install RainbowKit + wagmi
-- [ ] Setup Polygon network configuration
-- [ ] Create wallet connection component
-- [ ] Display USDC balance
-- [ ] Implement token approval flow
-- [ ] Test on Polygon Mumbai testnet
-
-### Share Trading Interface
-- [ ] Create trading page with DEX modal
-- [ ] Show token price from DEX
-- [ ] Display order book (from DEX)
-- [ ] Show trade history
-- [ ] Add slippage settings
-- [ ] Implement error handling
-
-### Admin Panel Updates
-- [ ] Add contract address management
-- [ ] Add platform wallet address settings
-- [ ] Add Polygon RPC URL configuration
-- [ ] Add token deployment history
+### Video Launch ($500 one-time)
+- [ ] Launch form with USDC payment
+- [ ] Automatic 70% creator / 30% platform shares
+- [ ] Smart contract deployment trigger
+- [ ] Launch confirmation page
+- [ ] Share distribution tracking
 
 ---
 
-## PHASE 5: Compliance & Final Deployment (Final) 📋
+## PHASE 6: Boost Ranking System & Ad Spaces (12h) 🔄
 
-### Compliance Changes
-- [ ] Remove all jackpot references
-- [ ] Remove lottery/random draw functionality
-- [ ] Update Terms of Use (DEX-based trading)
-- [ ] Add disclaimer: "Trading via Uniswap/QuickSwap"
-- [ ] Document 30% platform allocation
-- [ ] Create privacy policy (anonymity guaranteed)
+### Boost Ranking System
+- [ ] Boost amounts: $1, $10, $100, $500, $1,000
+- [ ] Position calculation: each $10 = 2 positions up
+- [ ] Decay system: -100 positions/day without boost
+- [ ] Maintenance boost ($50 = hold position 1 day)
+- [ ] Home page top 150 (10 days for $1,000 boost)
+- [ ] Ranking database schema updates
+- [ ] Cron job for daily decay
 
-### Deployment
-- [ ] Deploy smart contract to Polygon mainnet
-- [ ] Setup Vercel environment variables
-- [ ] Configure Polygon RPC endpoint
-- [ ] Setup contract addresses in admin panel
-- [ ] Deploy frontend to Vercel
-- [ ] Test full trading flow
-- [ ] Setup monitoring/alerts
-
-### Testing
-- [ ] Unit tests for DEX integration
-- [ ] Smart contract tests (Hardhat/Foundry)
-- [ ] Integration tests (wallet + DEX + contract)
-- [ ] E2E tests (full trading flow)
-- [ ] Security audit (contract)
+### Ad Space Management
+- [ ] 728x90 (header)
+- [ ] 300x250 (sidebar)
+- [ ] 300x600 (sidebar)
+- [ ] Above video player (970x90)
+- [ ] Below video player (970x90)
+- [ ] Footer (728x90)
+- [ ] Admin panel: upload ads
+- [ ] Ad rotation system
+- [ ] Ad analytics (impressions, clicks)
 
 ---
 
-## Features Removed (Compliance)
-- ❌ Jackpot system (3-tier)
-- ❌ Random prize draws
-- ❌ Platform fees on trades
-- ❌ Boost as lottery tickets
-- ❌ Automatic dividend distribution
+## PHASE 7: DEX Price Feed & Final Polish (Final) 🔄
 
-## Features Kept (Compliant)
-- ✅ Boost for voting only (no prizes)
-- ✅ DEX-based trading (Uniswap/QuickSwap)
-- ✅ 30% platform allocation (via ERC-20 mint)
-- ✅ Blockchain transparency
-- ✅ User anonymity
-- ✅ USDC Polygon payments
-- ✅ Rankings & leaderboards
-- ✅ Content moderation
+### DEX Price Feed
+- [ ] Real-time price from Uniswap/QuickSwap
+- [ ] Price in cards (flip animation)
+- [ ] Price chart (1h, 24h, 7d)
+- [ ] Volume display
+- [ ] Liquidity display
+- [ ] Price update frequency (every 10s)
+
+### Navigation & UX
+- [ ] Sticky header with wallet button
+- [ ] Search functionality
+- [ ] Quick links (trading, rankings, moderation)
+- [ ] Mobile responsive design
+- [ ] Dark theme optimization
+
+### Final Polish
+- [ ] Performance optimization
+- [ ] Error handling & edge cases
+- [ ] Security audit
+- [ ] Deployment checklist
+- [ ] User documentation
+
+---
+
+## Monetization Summary
+
+| Model | Paywall | Price | Platform | Creator |
+|-------|---------|-------|----------|---------|
+| Embed | Bunny Embed | $5.99/year | 35% | 65% |
+| Native | Bunny Native | $29.90/year | 30% | 70% |
+| Shares | One-time | $500 | 30% shares | 70% shares |
+
+---
+
+## Boost Ranking System
+
+| Boost | Cost | Position Change | Duration | Decay |
+|-------|------|-----------------|----------|-------|
+| $1 | $1 | +2 | 1 day | -100/day |
+| $10 | $10 | +20 | 1 day | -100/day |
+| $100 | $100 | +200 | 1 day | -100/day |
+| $500 | $500 | +300 | 1 day | -100/day |
+| $1,000 | $1,000 | Top 150 Home | 10 days | -100/day |
+| $50 | $50 | Hold position | 1 day | - |
 
 ---
 
@@ -130,7 +143,9 @@
 | Phase 1 | ✅ Complete | Done |
 | Phase 2 | ✅ Complete | Done |
 | Phase 3 | ✅ Complete | Done |
-| Phase 4 | ⏳ In Progress | 12h |
-| Phase 5 | ⏳ Pending | Final |
+| Phase 4 | ✅ Complete | Done |
+| Phase 5 | ⏳ In Progress | 12h |
+| Phase 6 | ⏳ Pending | 12h |
+| Phase 7 | ⏳ Pending | Final |
 
 **Total: 48h Sprint** ⏱️
