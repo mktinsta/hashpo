@@ -21,13 +21,16 @@ import CreatorProfile from "./pages/CreatorProfile";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import CommentsSection from "./components/CommentsSection";
 import AIAssistant from "./components/AIAssistant";
+import UserChannel from "./pages/UserChannel";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"/video/:videoId"} component={VideoPlayer} />
+         <Route path={"/video/:videoId"} component={VideoPlayer} />
+      <Route path={"/p/:username"} component={UserChannel} />
+      <Route path={"/u/:username"} component={UserChannel} />
       <Route path={"/profile/:userId"} component={UserProfile} />
       <Route path={"/baskets"} component={ShareBaskets} />
       <Route path={"/jackpots"} component={Jackpots} />
