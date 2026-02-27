@@ -22,6 +22,13 @@
       "when": 1772077661100,
       "tag": "0002_glossy_night_thrasher",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1772165303045,
+      "tag": "0003_loose_magdalene",
+      "breakpoints": true
     }
   ]
 }

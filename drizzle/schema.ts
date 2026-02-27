@@ -329,3 +329,90 @@ export const shares = mysqlTable("shares", {
 
 export type Share = typeof shares.$inferSelect;
 export type InsertShare = typeof shares.$inferInsert;
+
+// ============ PAYWALL & ACCESS CONTROL ============
+
+export const paywallAccess = mysqlTable("paywallAccess", {
+  id: int("id").autoincrement().primaryKey(),
+  videoId: int("videoId").notNull(),
+  userId: int("userId").notNull(),
+  ipAddress: varchar("ipAddress", { length: 45 }).notNull(), // IPv4 or IPv6
+  userAgent: text("userAgent"),
+  viewCount: int("viewCount").default(3).notNull(), // 3 views allowed
+  expiresAt: timestamp("expiresAt").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PaywallAccess = typeof paywallAccess.$inferSelect;
+export type InsertPaywallAccess = typeof paywallAccess.$inferInsert;
+
+// Subscription plans table
+export const subscriptionPlans = mysqlTable("subscriptionPlans", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(), // "Criador", "Investidor", "Studio", "Enterprise"
+  priceUSDC: decimal("priceUSDC", { precision: 10, scale: 2 }).notNull(),
+  billingCycle: varchar("billingCycle", { length: 20 }).default("monthly").notNull(), // "monthly", "yearly"
+  description: text("description"),
+  features: json("features"), // Array of feature strings
+  maxUploadGB: int("maxUploadGB").default(100),
+  maxAIRequests: int("maxAIRequests").default(1000),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SubscriptionPlan = typeof subscriptionPlans.$inferSelect;
+export type InsertSubscriptionPlan = typeof subscriptionPlans.$inferInsert;
+
+// User subscriptions
+export const userSubscriptions = mysqlTable("userSubscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  planId: int("planId").notNull(),
+  status: mysqlEnum("status", ["active", "cancelled", "expired"]).default("active").notNull(),
+  startDate: timestamp("startDate").defaultNow().notNull(),
+  renewalDate: timestamp("renewalDate").notNull(),
+  cancelledAt: timestamp("cancelledAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UserSubscription = typeof userSubscriptions.$inferSelect;
+export type InsertUserSubscription = typeof userSubscriptions.$inferInsert;
+
+// User channels (mini sites)
+export const userChannels = mysqlTable("userChannels", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  slug: varchar("slug", { length: 100 }).notNull().unique(), // URL slug (hashpo.com/p/slug)
+  displayName: varchar("displayName", { length: 255 }).notNull(),
+  description: text("description"),
+  bannerImage: text("bannerImage"),
+  avatarImage: text("avatarImage"),
+  theme: json("theme"), // Color scheme, fonts, etc
+  paywallPrice: decimal("paywallPrice", { precision: 10, scale: 2 }).default("19.99"),
+  paywallType: mysqlEnum("paywallType", ["free", "monthly", "yearly"]).default("monthly").notNull(),
+  subscriberCount: int("subscriberCount").default(0),
+  totalEarnings: decimal("totalEarnings", { precision: 18, scale: 6 }).default("0"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UserChannel = typeof userChannels.$inferSelect;
+export type InsertUserChannel = typeof userChannels.$inferInsert;
+
+// Channel subscribers
+export const channelSubscribers = mysqlTable("channelSubscribers", {
+  id: int("id").autoincrement().primaryKey(),
+  channelId: int("channelId").notNull(),
+  subscriberId: int("subscriberId").notNull(),
+  subscriptionStatus: mysqlEnum("subscriptionStatus", ["active", "expired", "cancelled"]).default("active").notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ChannelSubscriber = typeof channelSubscribers.$inferSelect;
+export type InsertChannelSubscriber = typeof channelSubscribers.$inferInsert;
+
+

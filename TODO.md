@@ -1,5 +1,82 @@
 # HASHPO - Final Implementation TODO
 
+## PHASE 1: Paywall with IP Limiting (2h)
+- [ ] Create IP tracking service
+- [ ] Implement 24-hour access window
+- [ ] Implement 3-view limit per purchase
+- [ ] Add IP-based access blocking
+- [ ] Create paywall verification endpoint
+- [ ] Add database schema for paywall access logs
+- [ ] Test IP spoofing protection
+
+## PHASE 2: Wallet Payment System (2h)
+- [ ] Create USDC payment smart contract
+- [ ] Implement wallet connection flow
+- [ ] Add payment verification
+- [ ] Create transaction logging
+- [ ] Add refund mechanism
+- [ ] Implement payment status tracking
+- [ ] Test on Polygon Mumbai testnet
+
+## PHASE 3: Mini Sites per User (3h)
+- [ ] Create user channel template (hashpo.com/p/username)
+- [ ] Add channel customization (theme, bio, avatar)
+- [ ] Implement channel-specific paywall
+- [ ] Create channel analytics
+- [ ] Add subscriber management
+- [ ] Implement channel settings panel
+- [ ] Create public profile page (hashpo.com/u/username)
+
+## PHASE 4: Subscription Plans (2h)
+- [ ] Create subscription models (Criador, Investidor, Studio, Enterprise)
+- [ ] Implement plan selection flow
+- [ ] Add recurring payment logic
+- [ ] Create plan management dashboard
+- [ ] Implement plan upgrade/downgrade
+- [ ] Add billing history
+- [ ] Create invoice system
+
+## PHASE 5: AI Oracles (3h)
+- [ ] Implement Oracle IA (fundamental analysis)
+- [ ] Implement Gráfico IA (pattern recognition)
+- [ ] Implement Estratégia IA (recommendations)
+- [ ] Add AI training data integration
+- [ ] Create AI response caching
+- [ ] Add AI confidence scoring
+- [ ] Implement AI usage tracking
+
+## PHASE 6: Studio Integration (2h)
+- [ ] Integrate SUNO API (music creation)
+- [ ] Integrate Sandicese.0 API (video creation)
+- [ ] Create cost calculator
+- [ ] Implement auto-markup system
+- [ ] Add creation workflow UI
+- [ ] Create asset upload handler
+- [ ] Implement auto-tokenization
+
+## PHASE 7: Admin API Management (1h)
+- [ ] Create secure API key storage
+- [ ] Add encryption for sensitive keys
+- [ ] Create API key management UI
+- [ ] Implement key rotation
+- [ ] Add audit logging for API usage
+- [ ] Create API key expiration
+- [ ] Add permission-based access control
+
+## PHASE 8: Final Testing & Deployment
+- [ ] Unit tests for all features
+- [ ] Integration tests
+- [ ] Load testing
+- [ ] Security audit
+- [ ] Deploy to Vercel
+- [ ] Configure custom domain
+- [ ] Setup monitoring
+- [ ] Create deployment documentation
+
+---
+
+## PREVIOUS PHASES (COMPLETED) ✅
+
 ## PHASE 5: Arweave Integration (2h)
 - [ ] Install Arweave SDK (@irys/sdk)
 - [ ] Create Arweave upload component
@@ -62,6 +139,16 @@
 - [x] Ad Spaces (6 placements)
 - [x] Navigation Header
 - [x] DEX Price Feed
+- [x] Arweave Integration
+- [x] Paywall Preview System
+- [x] Pirataria Detection APIs
+- [x] Admin Pages Management
+- [x] Boost 80/20 Distribution
+- [x] Cron Jobs
+- [x] Creator Onboarding
+- [x] Social Features
+- [x] Analytics Dashboard
+- [x] AI Assistant (Phase 1)
 
 ---
 
